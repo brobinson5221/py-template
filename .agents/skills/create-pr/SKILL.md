@@ -40,6 +40,9 @@ link and command accuracy checks. Resolve concrete blockers within task scope
 and carry unresolved findings into the PR description. This is a self-review,
 not an independent approval or permission to merge.
 
+Code changes also get the Codex review in the
+[collaboration instructions](../../instructions/collaboration.instructions.md).
+
 Use the local [commit-message-storyteller skill](../commit-message-storyteller/SKILL.md)
 for every commit message. If it is not
 available, disclose the missing skill and draft a Conventional Commit from the

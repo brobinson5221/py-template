@@ -44,6 +44,33 @@ The hook installation enables both `pre-commit` and `commit-msg` checks. Every
 developer must install hooks in their own clone; Git does not copy installed hooks.
 For later clones of your renamed project, start with `uv sync --locked`.
 
+## Agent setup
+
+[AGENTS.md](AGENTS.md) holds the rules for coding agents. Claude Code reads it
+through [CLAUDE.md](CLAUDE.md). Claude Code implements and Codex reviews, as
+described in [collaboration](.agents/instructions/collaboration.instructions.md).
+
+For Codex reviews from Claude Code:
+
+1. Trust the folder when Claude Code asks, and install the `codex@openai-codex`
+   plugin if prompted.
+2. Run `/codex:setup` to check the Codex CLI and sign in.
+
+`@codex review` on a pull request also needs Codex connected to your GitHub
+repository.
+
+Skills live in `.agents/skills/`, and `.claude/skills/` links to them. On Windows,
+turn on Developer Mode and run `git config --global core.symlinks true` before
+cloning. In an existing clone, run these commands, which restore only the links:
+
+```sh
+git config core.symlinks true
+rm .claude/skills/*
+git checkout -- .claude/skills
+```
+
+Without this the links arrive as plain text files and Claude Code finds no skills.
+
 ## Develop
 
 Add dependencies with uv:

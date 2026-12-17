@@ -38,6 +38,21 @@ Apply formatting with `uv run ruff format .`. Review hook changes and stage them
 before retrying a commit. Run relevant tests when the project has them; report
 what ran and what could not be checked. Lint success is not a passing test suite.
 
+## Working with another agent
+
+Claude Code implements and Codex reviews. Follow
+[collaboration](.agents/instructions/collaboration.instructions.md) for plans,
+branch names, review rounds, and handoffs.
+
+## Code Review Rules
+
+Report only what a normal, documented run hits. Leave lint, formatting, and commit
+style to CI.
+
+- Flag secrets or private data that reach Git, logs, or error text.
+- Flag data loss, partial writes, and wrong exit codes.
+- Flag new logic with no test that fails when it breaks.
+
 ## Commits and pull requests
 
 Work on a feature branch, preserve unrelated user edits, and submit changes through
