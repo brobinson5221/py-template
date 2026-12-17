@@ -33,7 +33,8 @@ scope and result in the PR.
 ## Running the review from Claude Code
 
 Claude Code cannot start `/codex:review` itself. It runs the plugin's script, using
-the PR's actual base branch (fetch it first):
+the PR's actual base branch. Fetch it and commit first, since a branch review
+sees only committed changes:
 
 ```sh
 CODEX="$(ls -d ~/.claude/plugins/cache/openai-codex/codex/*/ | tail -1)scripts/codex-companion.mjs"

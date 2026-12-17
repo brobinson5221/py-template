@@ -62,12 +62,15 @@ repository.
 
 Skills live in `.agents/skills/`, and `.claude/skills/` links to them. On Windows,
 turn on Developer Mode and run `git config --global core.symlinks true` before
-cloning. In an existing clone, run these commands, which restore only the links:
+cloning. In an existing clone, run these commands, which replace only the four
+links. If `git status` shows edits to them, save those first.
 
 ```sh
 git config core.symlinks true
-rm .claude/skills/*
-git checkout -- .claude/skills
+cd .claude/skills
+rm commit-message-storyteller create-pr ponytail-review pr
+git checkout -- commit-message-storyteller create-pr ponytail-review pr
+cd ../..
 ```
 
 Without this the links arrive as plain text files and Claude Code finds no skills.

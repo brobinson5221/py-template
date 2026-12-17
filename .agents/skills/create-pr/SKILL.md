@@ -40,15 +40,17 @@ link and command accuracy checks. Resolve concrete blockers within task scope
 and carry unresolved findings into the PR description. This is a self-review,
 not an independent approval or permission to merge.
 
-Code changes also get the Codex review in the
-[collaboration instructions](../../instructions/collaboration.instructions.md).
-
 Use the local [commit-message-storyteller skill](../commit-message-storyteller/SKILL.md)
 for every commit message. If it is not
 available, disclose the missing skill and draft a Conventional Commit from the
 actual diff, explaining purpose and behavior without invented evidence.
 Stage the scoped files or hunks and inspect the final staged diff immediately
 before committing. Preserve commit hooks; review and restage any hook edits.
+
+Code changes also get the Codex review in
+`.agents/instructions/collaboration.instructions.md` (path from the repository
+root). Run it after committing, since a branch review sees only committed changes,
+and again after each fix commit.
 
 ## Push and open
 
