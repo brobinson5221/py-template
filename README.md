@@ -50,7 +50,8 @@ For later clones of your renamed project, start with `uv sync --locked`.
 through [CLAUDE.md](CLAUDE.md). Claude Code implements and Codex reviews, as
 described in [collaboration](.agents/instructions/collaboration.instructions.md).
 
-For Codex reviews from Claude Code:
+For Codex reviews from Claude Code, install [Node.js](https://nodejs.org/) and keep
+it on your PATH. Then:
 
 1. Trust the folder when Claude Code asks, and install the `codex@openai-codex`
    plugin if prompted.
