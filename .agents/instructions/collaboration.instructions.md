@@ -13,7 +13,8 @@ needs lives in the repository and on GitHub.
    it and fix blockers before building.
 2. Build on a `claude/<type>/<lowercase-kebab-description>` branch (`codex/...` for
    Codex-authored work).
-3. Run a normal Codex review on the code: `/codex:review`, or `@codex review` in a
+3. Run a normal Codex review on the code: `/codex:review --base origin/<base>` with the
+   PR's base branch, or `@codex review` in a
    PR comment.
 4. Label each finding blocker, should-fix, or nit. Fix blockers and should-fixes in
    new commits. List nits as follow-ups.
@@ -44,6 +45,7 @@ node "$CODEX" review --wait --base origin/<base> --scope branch
 
 ## Handoff and merge
 
-Before handing over a task, push the work and record in a PR comment: the last
-pushed commit, remaining work, checks run and their results, and the next step.
+Before handing over a task, record in a PR comment (or, without authorization to push,
+in a note in the working tree): the last
+commit, remaining work, checks run and their results, and the next step.
 The owner merges.

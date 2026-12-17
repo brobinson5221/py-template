@@ -63,7 +63,7 @@ repository.
 Skills live in `.agents/skills/`, and `.claude/skills/` links to them. On Windows,
 turn on Developer Mode and run `git config --global core.symlinks true` before
 cloning. In an existing clone, run these commands, which replace only the four
-links. If `git status` shows edits to them, save those first.
+links. Run them in Git Bash. If `git status` shows edits to the links, save those first.
 
 ```sh
 git config core.symlinks true
