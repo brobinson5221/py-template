@@ -47,6 +47,12 @@ actual diff, explaining purpose and behavior without invented evidence.
 Stage the scoped files or hunks and inspect the final staged diff immediately
 before committing. Preserve commit hooks; review and restage any hook edits.
 
+Code changes also get the Codex review in
+`.agents/instructions/collaboration.instructions.md` (path from the repository
+root). Run it after committing, since a branch review sees only committed changes,
+and again after each fix commit. `@codex review` reads the pushed PR, so post it
+only after pushing and opening or updating the PR.
+
 ## Push and open
 
 Push the task branch with upstream tracking. Prefer connected GitHub tools when
