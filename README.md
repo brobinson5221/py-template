@@ -2,10 +2,12 @@
 
 Start a Python 3.15 project with uv dependency management, Ruff linting and
 formatting, and Conventional Commits enforced through pre-commit and Commitizen.
-GitHub Actions checks linting and formatting on every push and pull request.
+GitHub Actions checks linting, formatting, types, workflow security, and tests on
+every pull request and every push to `main`.
 
-This is a bare starting point: add your own source files and tests when you need
-them. There is no application entry point or package build configuration.
+This is a bare starting point: add your own source files when you need them. The
+one test in `tests/` is a placeholder to replace. There is no application entry
+point or package build configuration.
 
 ## Create your project
 
@@ -32,17 +34,19 @@ keep both available on your PATH. From your new project's directory, run:
 
 ```sh
 uv lock
-uv sync --locked
-uv run pre-commit install
+./scripts/setup.sh
 ```
+
+On Windows, run these in Git Bash.
 
 `uv lock` updates the lockfile after renaming the project. uv uses the Python
 3.15 pin in [.python-version](.python-version), downloads Python if needed, and
-installs the development tools into `.venv`.
+installs the development tools into `.venv`. [scripts/setup.sh](scripts/setup.sh)
+runs `uv sync --locked` and installs the hooks, and is safe to run again.
 
 The hook installation enables both `pre-commit` and `commit-msg` checks. Every
 developer must install hooks in their own clone; Git does not copy installed hooks.
-For later clones of your renamed project, start with `uv sync --locked`.
+For later clones of your renamed project, run only `./scripts/setup.sh`.
 
 ## Agent setup
 
@@ -81,7 +85,7 @@ Add dependencies with uv:
 
 ```sh
 uv add requests
-uv add --dev pytest
+uv add --dev pytest-mock
 ```
 
 These are examples; neither dependency is included in the template. Commit
@@ -92,6 +96,9 @@ Check and format your code:
 ```sh
 uv run ruff check --fix .
 uv run ruff format .
+uv run ty check
+uv run pytest tests --cov
+uv run zizmor --offline .github
 uv run pre-commit run --all-files
 ```
 
@@ -124,14 +131,21 @@ with Python 3.15 and runs:
 ```sh
 uv run --locked ruff check .
 uv run --locked ruff format --check .
+uv run --locked zizmor --offline .github
+uv run --locked ty check
+uv run --locked pytest tests --cov
 ```
 
-Check results in your repository's **Actions** tab. CI reports lint and formatting
-errors without editing files. The template does not yet include automated tests
-or individual commit-message validation in CI.
+Check results in your repository's **Actions** tab. CI reports errors without
+editing files. Coverage is only reported and never fails the run. CI does not
+validate individual commit messages.
 
 The [PR title workflow](.github/workflows/pr-title.yml) checks pull request titles
 against Conventional Commits, for example `docs: clarify template setup`. It runs
 when a PR is opened, updated, reopened, or its title is edited. Direct pushes do
 not trigger this workflow. Use squash merging with the PR title as the commit
 message to carry the validated title into your project's history.
+
+[Dependabot](.github/dependabot.yml) opens weekly update pull requests for Python
+packages and GitHub Actions, seven days after a release. Turn on Dependabot alerts
+and security updates under **Settings → Code security**; the file alone does not.
