@@ -6,8 +6,8 @@ Read `README.md`, `pyproject.toml`, and `.github/workflows/` before making chang
 Discover source layout, run commands, and test commands from the current project.
 Keep this guidance updated as the project grows.
 
-This template starts without application code, a test runner, or build and
-deployment workflows. Introduce those only when the project needs them.
+This template starts without application code or build and deployment workflows.
+Introduce those only when the project needs them. Tests live in `tests/`.
 
 ## Setup and dependencies
 
@@ -15,8 +15,7 @@ Run commands from the repository root. Use uv and follow the Python version in
 `.python-version` and `project.requires-python`.
 
 ```sh
-uv sync --locked
-uv run pre-commit install
+./scripts/setup.sh
 ```
 
 Use `uv run` for project commands, `uv add PACKAGE` for runtime dependencies, and
@@ -31,12 +30,15 @@ Follow the Ruff configuration in `pyproject.toml`. Before submitting changes:
 ```sh
 uv run --locked ruff check .
 uv run --locked ruff format --check .
+uv run --locked ty check
+uv run --locked zizmor --offline .github
+uv run --locked pytest tests
 uv run --locked pre-commit run --all-files
 ```
 
 Apply formatting with `uv run ruff format .`. Review hook changes and stage them
-before retrying a commit. Run relevant tests when the project has them; report
-what ran and what could not be checked. Lint success is not a passing test suite.
+before retrying a commit. Report what ran and what could not be checked. Lint
+success is not a passing test suite.
 
 ## Working with another agent
 
@@ -63,7 +65,7 @@ Use Conventional Commits for commit subjects and PR titles, such as
 `commit-message-storyteller` skill when available and base messages on the staged
 diff.
 
-The included workflows check Ruff and PR titles. Use squash merging with the PR
+The included workflows check Ruff, types, workflow security, tests, and PR titles. Use squash merging with the PR
 title as the commit message. Each repository created from the template needs its
 own rulesets and merge settings; verify those settings before assuming checks
 are required.
